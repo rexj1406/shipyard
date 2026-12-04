@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -7,6 +8,21 @@ import LazyReviews from "./LazyReviews";
 // Pre-build one static page per product at build time.
 export function generateStaticParams() {
   return products.map((product) => ({ id: product.id }));
+}
+
+// Each product page gets its own title and description.
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const { id } = await params;
+  const product = getProduct(id);
+  if (!product) return { title: "Product not found | ShipYard" };
+
+  const title = `${product.name} | ShipYard`;
+  const description = product.tagline;
+  return { title, description, openGraph: { title, description } };
 }
 
 export default async function ProductPage({

@@ -1,5 +1,16 @@
+import type { Metadata } from "next";
 import ProductCard from "./components/ProductCard";
 import { products } from "./data/products";
+
+const title = "ShipYard: Gear for builders, runners, and explorers";
+const description =
+  "Browse sneakers, audio, wearables, and gadgets in the ShipYard catalog.";
+
+export const metadata: Metadata = {
+  title,
+  description,
+  openGraph: { title, description },
+};
 
 export default function HomePage() {
   return (
