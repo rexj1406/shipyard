@@ -1,14 +1,27 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Product } from "../data/products";
 
-// The card takes one typed product as a prop.
-export default function ProductCard({ product }: { product: Product }) {
+interface ProductCardProps {
+  product: Product;
+  // True for cards visible on first paint, so their images are not lazy-loaded.
+  eager?: boolean;
+}
+
+export default function ProductCard({ product, eager = false }: ProductCardProps) {
   return (
     <Link href={`/products/${product.id}`} className="card">
-      <div className="card-art" style={{ background: product.accent }}>
-        <span className="card-emoji" aria-hidden="true">
-          {product.emoji}
-        </span>
+      <div className="card-art">
+        {/* width and height reserve the space, so the page does not jump. */}
+        <Image
+          src={product.image}
+          alt={product.name}
+          width={460}
+          height={345}
+          className="card-img"
+          sizes="(max-width: 560px) 100vw, (max-width: 820px) 50vw, 340px"
+          loading={eager ? "eager" : "lazy"}
+        />
       </div>
       <div className="card-body">
         <span className="card-category">{product.category}</span>

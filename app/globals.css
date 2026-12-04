@@ -90,13 +90,13 @@ a {
 }
 
 .card-art {
-  display: grid;
-  place-items: center;
-  height: 150px;
+  aspect-ratio: 4 / 3;
 }
 
-.card-emoji {
-  font-size: 3.5rem;
+.card-img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .card-body {
@@ -147,14 +147,15 @@ a {
 }
 
 .detail-art {
-  display: grid;
-  place-items: center;
-  min-height: 320px;
+  position: relative;
+  align-self: start;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
   border-radius: 18px;
 }
 
-.detail-emoji {
-  font-size: 8rem;
+.detail-img {
+  object-fit: cover;
 }
 
 .detail-body {

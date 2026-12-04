@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProduct, products } from "../../data/products";
@@ -28,10 +29,15 @@ export default async function ProductPage({
       </Link>
 
       <article className="detail">
-        <div className="detail-art" style={{ background: product.accent }}>
-          <span className="detail-emoji" aria-hidden="true">
-            {product.emoji}
-          </span>
+        <div className="detail-art">
+          <Image
+            src={product.image}
+            alt={product.name}
+            fill
+            className="detail-img"
+            sizes="(max-width: 640px) 100vw, 520px"
+            preload
+          />
         </div>
         <div className="detail-body">
           <span className="card-category">{product.category}</span>
