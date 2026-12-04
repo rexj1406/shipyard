@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProduct, products } from "../../data/products";
+import LazyReviews from "./LazyReviews";
 
 // Pre-build one static page per product at build time.
 export function generateStaticParams() {
@@ -54,6 +55,9 @@ export default async function ProductPage({
           </ul>
         </div>
       </article>
+
+      {/* Below the fold, so its code is loaded on demand. */}
+      <LazyReviews productName={product.name} />
     </main>
   );
 }
