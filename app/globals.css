@@ -243,3 +243,21 @@ a {
 .review-list {
   margin-top: 1rem;
 }
+
+/* Loading and error states */
+.status {
+  padding: 4rem 1.25rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.status-button {
+  margin-top: 1rem;
+  padding: 0.5rem 1.1rem;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font: inherit;
+  cursor: pointer;
+}

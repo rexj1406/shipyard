@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { asset } from "../asset";
 import type { Product } from "../data/products";
 
 interface ProductCardProps {
@@ -14,7 +15,7 @@ export default function ProductCard({ product, eager = false }: ProductCardProps
       <div className="card-art">
         {/* width and height reserve the space, so the page does not jump. */}
         <Image
-          src={product.image}
+          src={asset(product.image)}
           alt={product.name}
           width={460}
           height={345}

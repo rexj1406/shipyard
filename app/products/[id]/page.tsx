@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { asset } from "../../asset";
 import { getProduct, products } from "../../data/products";
 import LazyReviews from "./LazyReviews";
 
@@ -48,7 +49,7 @@ export default async function ProductPage({
       <article className="detail">
         <div className="detail-art">
           <Image
-            src={product.image}
+            src={asset(product.image)}
             alt={product.name}
             fill
             className="detail-img"
